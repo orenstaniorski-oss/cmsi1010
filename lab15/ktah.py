@@ -9,6 +9,8 @@ pygame.display.set_caption("K'tah")
 clock = pygame.time.Clock()
 frozen = False
 UNFREEZE = pygame.USEREVENT + 1
+font = pygame.font.SysFont(None, 48)
+
 
 @dataclass
 class Agent:
@@ -63,7 +65,9 @@ zombies = [
     Zombie(x=20, y=20, speed=1.8),
     Zombie(x=WIDTH-20, y=20),
     Zombie(x=20, y=HEIGHT-20, speed=2.5),
-    Zombie(x=WIDTH-20, y=HEIGHT-20, speed=0.9)]
+    Zombie(x=WIDTH-20, y=HEIGHT-20, speed=3),
+    Zombie(x=WIDTH-1000, y=HEIGHT-200, speed=1),
+    Zombie(x=WIDTH-500, y=HEIGHT, speed=0.5)]
 
 def draw_scene():
     if player.is_caught_by_any_of(zombies):

@@ -2,11 +2,11 @@ import pygame
 from dataclasses import dataclass
 
 WIDTH, HEIGHT = 800, 600
-SKY_COLOR = (0, 255, 255)
-SUN_COLOR = (255, 200, 0)
+SKY_COLOR = (0, 0, 0)
+SUN_COLOR = (128, 128, 128)
 SUN_POSITION = (WIDTH - 100, 100)
 SUN_RADIUS = 150
-GRASS_COLOR = (0, 128, 0)
+GRASS_COLOR = (20, 70, 0)
 GRASS_HEIGHT = 100
 GRASS_TOP = HEIGHT - GRASS_HEIGHT
 GRASS_RECTANGLE = (0, GRASS_TOP, WIDTH, GRASS_HEIGHT)
@@ -21,7 +21,7 @@ class UFO:
     y: int
     width: int = 100
     height: int = 30
-    color: tuple = (128, 128, 128)
+    color: tuple = (255, 255, 255)
     speed: int = 1
 
     def draw(self):
@@ -37,9 +37,9 @@ class UFO:
             self.x = -self.width
 
 ufos = [
-    UFO(x=0, y=50, color=(255,0,0)),
-    UFO(x=200, y=100, width=80, height=20, speed=3.4, color=(0,0,0)),
-    UFO(x=400, y=150, width=120, speed=2),
+    UFO(x=0, y=50),
+    UFO(x=200, y=100, width=80, height=20),
+    UFO(x=400, y=150, width=120),
     UFO(x=600, y=200)]
 
 def draw_scene():

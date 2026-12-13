@@ -15,7 +15,7 @@ scales_and_angles = [(0.75, radians(-30)), (0.75, radians(30))]
 age = 10
 
 tree1 = Tree(pos=first_branch_line, branches=scales_and_angles)
-tree2 = Tree(pos=(50,0,0,-200),branches=scales_and_angles)
+tree2 = Tree(pos=(0,0,0,-200),branches=scales_and_angles)
 tree1.grow(age)
 tree2.grow(12)
 tree1.move_in_rectangle()
