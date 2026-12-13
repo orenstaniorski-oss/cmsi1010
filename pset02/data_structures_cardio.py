@@ -1,17 +1,19 @@
+from collections import Counter
+
+
 def third_element(t):
     if not isinstance(t, tuple):
         raise TypeError("Not a tuple")
-    elif len(t)<3:
+    elif len(t) < 3:
         raise IndexError("Must input a tuple with at least 3 elements")
     return t[2]
 
 
-
 def reverse_pair(t):
-    if not isinstance(t,tuple):
+    if not isinstance(t, tuple):
         raise TypeError("not a tuple")
-    elif len(t)!=2:
-        raise ValueError("must be a tuple with exaclty 2 elements")
+    elif len(t) != 2:
+        raise ValueError("must be a tuple with exactly 2 elements")
     else:
         return (t[1],t[0])
 
@@ -21,12 +23,9 @@ def middle_element_of_list(a):
         raise TypeError("You must input a list")
     elif len(a) == 0:
         raise IndexError("You must input a non-empty list")
-    elif len(a)%2==1:
-        return a[len(a)//2]
     else:
-        return a[len(a)//2-1]
+        return a[(len(a) - 1) // 2]
     
-
 
 def unique_elements(a):
     if not isinstance(a, list):
@@ -35,80 +34,40 @@ def unique_elements(a):
         return set(a)
 
 
-
-
 def contains_duplicates(a):
     if not isinstance(a,list):
         raise TypeError("Must input a list")
     else:
-        duplicate=False
-        a_elements=[]
-        for item in a:
-            if item in a_elements:
-                duplicate=True
-            else:
-                a_elements.append(item)
-        return duplicate 
+        return len(a) != len(set(a))
                 
-
 
 def is_superset(a, b):
     if not isinstance(a,set) or not isinstance(b,set):
-        raise TypeError("Must input two lists")
+        raise TypeError("Must input two sets")
     else:
-        for item in b:
-            if item not in a:
-                return False
-        return True
-
+        return a.issuperset(b)
 
 
 def is_subset(a, b):
     if not isinstance(a,set) or not isinstance(b,set):
-        raise TypeError("Must input two lists")
+        raise TypeError("Must input two sets")
     else:
-        for item in a:
-            if item not in b:
-                return False
-        return True
-
+        return a.issubset(b)
 
 
 def is_disjoint(a, b):
     if not isinstance(a,set) or not isinstance(b,set):
-        raise TypeError("Must input two lists")
+        raise TypeError("Must input two sets")
     else:
-        for item in a:
-            if item in b:
-                return False
-        return True
+        return a.isdisjoint(b)
 
 
 def most_frequent_value_or_values(d):
     if not isinstance(d, dict):
         raise TypeError("Must input a dictionary")
-    else:
-        v=list(d.values())
-        if len(v)==0:
-            return set()
-        else:
-            output=[]
-            v_counts={}
-            for value in v:
-                if value in v_counts:
-                    v_counts[value]+=1
-                else:
-                    v_counts[value]=1
-            largest_v=0
-            for count in v_counts.values():
-                if count>largest_v:
-                    largest_v=count
-            for key in v_counts.keys():
-                if v_counts[key]==largest_v:
-                    output.append(key)
-            return set(output)
-
-            
+    counts = Counter(d.values())
+    max_count = max(counts.values(), default=0)
+    return set(value for value, count in counts.items() if count == max_count)
 
 
 def key_is_in_both_dictionaries(d1, d2, key):
@@ -116,23 +75,23 @@ def key_is_in_both_dictionaries(d1, d2, key):
         raise TypeError("must input two dictionaries")
     k1=list(d1.keys())
     k2=list(d2.keys())
-    in_both=False
+    in_both = False
     for key1 in k1:
-        if key1==key and key1 in k2:
-            in_both=True
+        if key1 == key and key1 in k2:
+            in_both = True
     return in_both
 
 
 def word_frequencies(s):
     if not isinstance(s,str):
         raise TypeError("Must input a string")
-    s=s.lower().split()
-    word_counts={}
+    s=s.split()
+    word_counts = {}
     for word in s:
         if word in word_counts:
-            word_counts[word]+=1
+            word_counts[word] += 1
         else:
-            word_counts[word]=1
+            word_counts[word] = 1
     return word_counts
 
 

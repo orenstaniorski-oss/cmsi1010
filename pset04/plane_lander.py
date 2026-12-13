@@ -1,21 +1,7 @@
-"""A animation of a plane landing, controlled by the user.
-
-The plane begins in a flying state. The user presses the down arrow key to
-start descending. When the plane is close to the ground, the user must
-press the up arrow key to raise the nose, otherwise the plane will crash.
-After the plane touches the ground, the user presses the down arrow key
-to lower the nose. Then they must press the return key to start braking.
-The plane will come to a stop. At this point, the user can press the right
-arrow key to start the plane again. It will accelerate on the ground until
-it is going fast enough, at which point the user presses the up arrow key
-to take off. The plane will then rise to a cruising altitude and fly until
-the user presses the down arrow key to start descending again.
-"""
 
 import math
 from dataclasses import dataclass
 import pygame
-import random 
 
 WIDTH, HEIGHT = 1024, 600
 SKY_COLOR = (135, 240, 255)
@@ -28,7 +14,7 @@ GROUND_LEVEL = HEIGHT - (GRASS_HEIGHT // 2)
 RUNWAY_TOP = GRASS_TOP + 25
 RUNWAY_BOTTOM = GRASS_HEIGHT - 50
 RUNWAY_RECTANGLE = (0, RUNWAY_TOP, WIDTH, RUNWAY_BOTTOM)
-#Change: dashed runway
+#Change: dashed runway, needed Claude's help with drawing/spacing them
 DASH_WIDTH = 50
 DASH_HEIGHT = 6
 DASH_Y = RUNWAY_TOP + RUNWAY_BOTTOM // 2 - DASH_HEIGHT // 2  
@@ -65,42 +51,7 @@ class Plane:
         coords = [(WIDTH//2 + 4*x, self.y - 4*y) for x, y in rotated]
         pygame.draw.polygon(screen, self.color, coords)
 
-    # The states are:
-    #
-    # "flying"     : the plane is in the air at the cruising altitude,
-    #                moving forward. The user can press the down arrow
-    #                key to start descending.
-    # "descending" : the plane is descending towards the ground, facing
-    #                downwards. The user can press the up arrow key to
-    #                raise the nose and start landing. If they raise the
-    #                nose too early, the plane will start rising again.
-    #                If they raise the nose too late, the plane will
-    #                crash. Raising it just right will put the plane
-    #                in the "landing" state.
-    # "landing"    : the plane has just brought the nose up, right above
-    #                the ground, and is still going down. When it hits
-    #                the ground, it will be in the "touching" state.
-    # "touching"   : the plane has just touched the ground, and is
-    #                still moving forward with the nose up. The user
-    #                can press the down arrow key to lower the nose,
-    #                but it will still be moving forward fast.
-    # "down"       : the user has just lowered the nose so all wheels
-    #                are on the ground and the plane is moving
-    #                forward. The user needs to press the Return key
-    #                here to start braking.
-    # "braking"    : the plane is on the ground, decelerating. When
-    #                it comes to a stop, it will be in the "stopped"
-    #                state.
-    # "stopped"    : the plane has come to a stop on the ground.
-    #                In the stopped state, the user can press the right
-    #                arrow key to start the plane moving again.
-    # "starting"   : the plane is starting to move on the ground, and
-    #                the user can press the up arrow key to take off.
-    # "rising"     : the plane is rising after touching down. It will
-    #                keep rising until it reaches the cruising altitude
-    #                in which case it will automatically level off and
-    #                return to the "flying" state.
-    # "crashed"    : the plane has crashed and is no longer moving.
+ 
 
     def move(self):
         if self.state != "stopped":
@@ -109,10 +60,9 @@ class Plane:
             pass
         elif self.state == "descending":
             self.y += self.speed * 0.1
-            #Change: made plane crash/stop at GROUND_LEVEL - 50 so it looks like it's on the ground and not beneath it
             if self.y >= GROUND_LEVEL:
                 self.state = "crashed"
-                self.color = (255, 0, 0)  # red for crashed
+                self.color = (255, 0, 0)  
                 self.speed = 0
                 self.y = GROUND_LEVEL
         elif self.state == "landing":
@@ -153,7 +103,7 @@ def draw_tree(x, y):
 def draw_cloud(x, y):
     pygame.draw.polygon(screen, (255, 255, 255), [(x,y), (x + 40, y - 40), (x + 80, y), (x + 120, y - 20), (x + 160, y), (x + 120, y + 40), (x + 80, y + 60), (x + 40, y + 40), (x, y + 40)])   
 
-#Change: made clouds appear at random heights
+#Change: made clouds appear at random heights (originally tried using randomint but needed Claude's help so got this)
 def cloud_height(index):
     return 100 + (index * 7919) % 200
 

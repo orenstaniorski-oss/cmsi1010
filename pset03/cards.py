@@ -53,27 +53,8 @@ def deal(number_of_hands, cards_per_hand):
         hands.append(new_hand)
     return hands
 
-    # Return a list of sets, each containing the cards for one hand.
-    # You must validate the input parameters according to the test
-    # cases that you will find in cards_test.py. Make sure to remove
-    # this comment and the pass statement below before submitting.
 
-
-
-
-    # Returns a string describing the poker hand. First, validate the input
-    # to make sure it is a set of 5 cards, and raise the appropriate error
-    # (TypeError or ValueError) if necessary.
-    #
-    # Then return one of the following strings:
-    # "High Card", "One Pair", "Two Pair", "Three of a Kind",
-    # "Straight", "Flush", "Full House", "Four of a Kind",
-    # "Straight Flush", "Royal Flush"
-    #
-    # Make sure to remove this comment and the pass statement below
-    # before submitting.
-
-
+#consulted with Claude on how to count the ranks 
 def poker_classification(hand):
     if not isinstance(hand, set):
         raise TypeError("Input must be a set")

@@ -34,7 +34,7 @@ templates = [
     
 ]
 
-yes_answers = {"yes","oui","si","yup","bet","yeah"}
+yes_answers = {"yes","oui","si","yup","bet","yeah","y"}
 playing=True
 
 while playing:
@@ -44,35 +44,30 @@ while playing:
     output=[]
     for word in string:
       if ":" in word:
-        choice=input(f"Pick a {word[1:]}: ")
-        if len(choice)>30:
-           raise ValueError("Please input a 30 character or less word")
+        while True:
+          try:
+            choice=input(f"Pick an {word[1:]}: " if word[1] in "aeiou" else f"Pick a {word[1:]}: ").strip()
+            if len(choice)>30 or len(choice)<=0:
+              raise ValueError("Please input a 1-30 character word")
+            break
+          except ValueError as e:
+            print(e)
+            continue
         output.append(choice)
       else:
         output.append(word)
     sentence= " ".join(output)
-    print("""
-    
-     """)
+    print()
     print(sentence)
-    print(""" 
-
-    """)
+    print()
     print("Ad-lib written by " + current_template["author"])
-    print("""
-
-    """)
+    print()
     still_playing = input("Would you like to play another round? ").lower().strip()
-    while True:
-      if still_playing in yes_answers:
-          break
-      elif still_playing.lower()=='no':
-          playing=False
-          print("thank you for playing")
-          break 
-      else:
-        still_playing=input("Please say either yes or no: ")
-        continue 
+    if still_playing in yes_answers:
+      continue
+    else:
+      print("Thanks for playing!")
+      break
   
     
           
