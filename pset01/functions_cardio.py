@@ -1,14 +1,10 @@
 def print_square(n):
-   for i in range(0,n):
-        s='*'* n
-        print(s)
+    for i in range(0, n):
+        print("*" * n)
 
 
 def is_odd(n):
-    o=False
-    if n % 2 == 1:
-        o=True
-    return o
+    return n % 2 == 1
 
 
 def median_of_three(a, b, c):
@@ -21,27 +17,27 @@ def median_of_three(a, b, c):
 
 
 def is_palindrome(s):
-    n=len(s)//2
-    p=True
-    for i in range(0,n):
-        if s[i]!=s[-i-1]:
-            p=False
+    n = len(s) // 2
+    p = True
+    for i in range(0, n):
+        if s[i] != s[-i - 1]:
+            p = False
     return p
 
 def factorial(n):
-    f=1
-    for i in range(1,n+1):
-        f=f*i
+    f = 1
+    for i in range(1, n + 1):
+        f = f * i
     return f
 
 
 def count_of_latin_vowels(s):
-    s=s.lower()
-    n=len(s)
-    c=0
-    vowels='aeiou'
-    for i in range(0,n):
-        for j in range(0,5):
+    s = s.lower()
+    n = len(s)
+    c = 0
+    vowels = 'aeiou'
+    for i in range(0, n):
+        for j in range(0, 5):
             if s[i]==vowels[j]:
                 c=c+1
     return c
@@ -49,33 +45,33 @@ def count_of_latin_vowels(s):
 
 
 def at_beginning_or_end(part, whole):
-    n=len(part)
-    m=len(whole)
-    a=False
-    if whole[0:n]==part:
-        a=True
-    elif whole[m-n:m]==part:
-        a=True
+    n = len(part)
+    m = len(whole)
+    a = False
+    if whole[0:n] == part:
+        a = True
+    elif whole[m-n:m] == part:
+        a = True
     return a
 
 
 
 def longest_string(strings):
-    n=len(strings)
-    l=""
-    for i in range(1,n+1):
-        if len(strings[-i])>=len(l):
-            l=strings[-i]
+    n = len(strings)
+    l = ""
+    for i in range(1, n + 1):
+        if len(strings[-i]) >= len(l):
+            l = strings[-i]
     return l
 
 
 def collatz(n):
     seq = [n]
     while n != 1:
-        if n%2==0:
-            n=n//2
+        if n%2 == 0:
+            n = n//2
         else:
-           n=3*n+1 
+            n = 3 * n + 1 
         seq.append(n)
     return seq 
 

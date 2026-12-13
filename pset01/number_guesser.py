@@ -21,7 +21,9 @@ while playing:
 
     if guess == n:
         print("Congratulations! You guessed the number in " + str(gc) + " guesses!")
-        playing=False
+        n = random.randint(1,1000)
+        gc=1
+        continue 
     elif guess > n:
         print("Too high!")
         gc=gc+1
