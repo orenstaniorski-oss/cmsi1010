@@ -1,7 +1,13 @@
-def print_triangle(character, lines):
-    for line in range(1, lines + 1):
-        print(character * line)
+while True:
+    x = input("Welcome: ")
+    try:
+        if not (0 <= len(x) <= 10):
+            raise ValueError
+        for i in range(len(x)):
+            print("x")
+    except ValueError:
+        print("input a valid string length")
+        continue 
+    break 
 
-print_triangle(character="@", lines=8)
-print_triangle(character="&", lines=13)
-print_triangle(character="o", lines=5)
+
