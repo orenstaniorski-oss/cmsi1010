@@ -1,17 +1,9 @@
-import sys
-from collections import Counter 
+def fibonacci(n):
+    if n <= 0:
+        return 0
+    a, b = 0, 1
+    for i in range(n-1):
+        a, b = b, a + b
+    return a
 
-def word_frequencies(s):
-    words = s.lower().split()
-    words_stripped = []
-    for word in words:
-        word = word.strip(".?,:;")
-        words_stripped.append(word)
-    return Counter(words_stripped)
-
-try:
-    x = word_frequencies(sys.argv[1])
-except ValueError:
-    print("Must input a string")
-
-print(x)
+print(fibonacci(3))
