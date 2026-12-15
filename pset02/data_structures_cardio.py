@@ -110,6 +110,8 @@ def most_frequent_value_or_values(d):
     """
     if not isinstance(d, dict):
         raise TypeError("Must input a dictionary")
+    if not d:
+        return set()
     counts = Counter(d.values())
     max_count = max(counts.values())
     return set(value for value, count in counts.items() if count == max_count)
