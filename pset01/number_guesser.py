@@ -1,34 +1,32 @@
 import random
 
-n=random.randint(1,1000)
-playing=True
-gc=1
+secret_number = random.randint(1,1000)
+playing = True
+guess_count = 1
 
 print("I chose a random number between 1-1000. Guess the number. You can type 'bye' or 'exit' to quit. ")
 
 while playing:
-    guess = input("What is your guess?").lower().strip()
-    if guess == "bye" or guess == "exit":
-        gc=1
+    guess = input("What is your guess? ").lower().strip()
+    if guess in ["bye","exit"]:
         print("Goodbye!")
         break 
-    else:
-        try:
-            guess = int(guess)
-        except ValueError:
-              print("Please enter a valid number")
-              continue 
-
-    if guess == n:
-        print("Congratulations! You guessed the number in " + str(gc) + " guesses!")
-        n = random.randint(1,1000)
-        gc=1
+    try:
+        number_guessed = int(guess)
+    except ValueError:
+        print("Please enter a valid number")
         continue 
-    elif guess > n:
+
+    if number_guessed == secret_number:
+        print(f"Congratulations! You guessed the number in 1 guess!" if guess_count == 1 else f"Congratulations! You guessed the number in {guess_count} guesses!")
+        secret_number = random.randint(1,1000)
+        guess_count = 1
+        continue 
+    elif number_guessed > secret_number:
         print("Too high!")
-        gc=gc+1
-    elif guess < n:
+        guess_count += 1
+    else:
         print("Too low!")
-        gc=gc+1
+        guess_count += 1
 
 

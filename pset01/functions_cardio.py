@@ -1,71 +1,100 @@
 def print_square(n):
+    """
+    Print a square of asterisks with side length n.
+
+    For example, if n is 3, the output should be:
+    ***
+    ***
+    ***
+    """
     for i in range(0, n):
         print("*" * n)
 
 
 def is_odd(n):
+    """
+    Return True if n is odd, False otherwise.
+    """
     return n % 2 == 1
 
 
 def median_of_three(a, b, c):
-    if (a <= b <= c) or (c <= b <= a):
-        return b
-    elif (b <= a <= c) or (c <= a <= b):
-        return a
-    else:
-        return c
+    """
+    Return the median of three numbers a, b, and c.
+    """
+    return sorted([a, b, c])[1]
 
 
 def is_palindrome(s):
-    n = len(s) // 2
-    p = True
-    for i in range(0, n):
-        if s[i] != s[-i - 1]:
-            p = False
-    return p
+    """
+    Return True if the string s is a palindrome, False otherwise.
+
+    A palindrome reads the same forwards and backwards. You can
+    implement it as a simple check to see if s is equal to its
+    reversal.
+    """
+    return s == s[::-1]
+
 
 def factorial(n):
+    """
+    Return the factorial of n.
+
+    The factorial of a non-negative integer n is the product of all
+    positive integers less than or equal to n. Please implement this
+    function with a for loop.
+    """
     f = 1
     for i in range(1, n + 1):
-        f = f * i
+        f *= i
     return f
 
 
 def count_of_latin_vowels(s):
-    s = s.lower()
-    n = len(s)
-    c = 0
-    vowels = 'aeiou'
-    for i in range(0, n):
-        for j in range(0, 5):
-            if s[i]==vowels[j]:
-                c=c+1
-    return c
+    """
+    Return the number of vowels in the string s.
 
+    The vowels are 'a', 'e', 'i', 'o', and 'u'. You can implement this
+    function using a for loop to iterate through the string.
+    """
+    count = 0
+    vowels = 'aeiou'
+    for letter in s.lower():
+        if letter in vowels:
+            count += 1
+    return count
 
 
 def at_beginning_or_end(part, whole):
-    n = len(part)
-    m = len(whole)
-    a = False
-    if whole[0:n] == part:
-        a = True
-    elif whole[m-n:m] == part:
-        a = True
-    return a
-
+    """
+    Return True if the part is a prefix or a suffix of whole.
+    """
+    return whole.startswith(part) or whole.endswith(part)
 
 
 def longest_string(strings):
-    n = len(strings)
-    l = ""
-    for i in range(1, n + 1):
-        if len(strings[-i]) >= len(l):
-            l = strings[-i]
-    return l
+    """
+    Return the longest string from a list of strings.
+
+    If there are multiple strings with the same maximum length, return
+    the first one encountered.
+    """
+    longest = ""
+    for s in strings:
+        if len(s) > len(longest):
+            longest = s
+    return longest
 
 
 def collatz(n):
+    """
+    Return the Collatz sequence starting from n.
+
+    The Collatz sequence is defined as follows:
+    - If n is even, the next term is n / 2.
+    - If n is odd, the next term is 3n + 1.
+    - The sequence ends when it reaches 1.
+    """
     seq = [n]
     while n != 1:
         if n%2 == 0:

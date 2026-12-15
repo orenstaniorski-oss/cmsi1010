@@ -2,6 +2,11 @@ from collections import Counter
 
 
 def third_element(t):
+    """
+    If t is a tuple with at least three elements, return the third
+    element. If t is not a tuple or has fewer than three elements,
+    raise an IndexError.
+    """
     if not isinstance(t, tuple):
         raise TypeError("Not a tuple")
     elif len(t) < 3:
@@ -10,6 +15,12 @@ def third_element(t):
 
 
 def reverse_pair(t):
+    """
+    if t is a tuple of two elements, return a new tuple with the
+    elements in reverse order. If t is not a tuple, raise a TypeError.
+    If t is a tuple with more or fewer than two elements, raise a
+    ValueError.
+    """
     if not isinstance(t, tuple):
         raise TypeError("not a tuple")
     elif len(t) != 2:
@@ -19,6 +30,13 @@ def reverse_pair(t):
 
 
 def middle_element_of_list(a):
+    """
+    If a is a list with an odd number of elements, return the
+    middle element. If a is a list with an even number of elements,
+    return the leftmost middle element. If a is a list with no
+    elements, raise an IndexError. If a is not a list, raise a
+    TypeError.
+    """
     if not isinstance(a, list):
         raise TypeError("You must input a list")
     elif len(a) == 0:
@@ -28,6 +46,10 @@ def middle_element_of_list(a):
     
 
 def unique_elements(a):
+    """
+    Return a set of unique elements from the input list a.
+    If a is not a list, raise a TypeError.
+    """
     if not isinstance(a, list):
         raise TypeError("You must input a list")
     else:
@@ -35,6 +57,10 @@ def unique_elements(a):
 
 
 def contains_duplicates(a):
+    """
+    Return True if the input list a contains any duplicate elements,
+    and False otherwise. If a is not a list, raise a TypeError.
+    """
     if not isinstance(a,list):
         raise TypeError("Must input a list")
     else:
@@ -42,6 +68,10 @@ def contains_duplicates(a):
                 
 
 def is_superset(a, b):
+    """
+    Return True if set a is a superset of set b, and False otherwise.
+    If either a or b is not a set, raise a TypeError.
+    """
     if not isinstance(a,set) or not isinstance(b,set):
         raise TypeError("Must input two sets")
     else:
@@ -49,6 +79,10 @@ def is_superset(a, b):
 
 
 def is_subset(a, b):
+    """
+    Return True if set a is a subset of set b, and False otherwise.
+    If either a or b is not a set, raise a TypeError.
+    """
     if not isinstance(a,set) or not isinstance(b,set):
         raise TypeError("Must input two sets")
     else:
@@ -56,6 +90,10 @@ def is_subset(a, b):
 
 
 def is_disjoint(a, b):
+    """
+    Return True if sets a and b are disjoint (i.e., have no elements in common),
+    and False otherwise. If either a or b is not a set, raise a TypeError.
+    """
     if not isinstance(a,set) or not isinstance(b,set):
         raise TypeError("Must input two sets")
     else:
@@ -63,29 +101,45 @@ def is_disjoint(a, b):
 
 
 def most_frequent_value_or_values(d):
+    """
+    Return the value or values that appear most frequently in the
+    dictionary d. If there are multiple values with the same maximum
+    frequency, return them as a set. If d is empty, return the empty
+    set (because there are no elements to count). If d is not a
+    dictionary, raise a TypeError.
+    """
     if not isinstance(d, dict):
         raise TypeError("Must input a dictionary")
     counts = Counter(d.values())
-    max_count = max(counts.values(), default=0)
+    max_count = max(counts.values())
     return set(value for value, count in counts.items() if count == max_count)
 
 
 def key_is_in_both_dictionaries(d1, d2, key):
-    if (not isinstance(d1, dict)) or (not isinstance(d2,dict)):
+    """
+    Returns True if the key is present in both dictionaries d1 and d2,
+    and False otherwise. If either d1 or d2 is not a dictionary,
+    raise a TypeError.
+    """
+    if (not isinstance(d1, dict)) or (not isinstance(d2, dict)):
         raise TypeError("must input two dictionaries")
-    k1=list(d1.keys())
-    k2=list(d2.keys())
-    in_both = False
-    for key1 in k1:
-        if key1 == key and key1 in k2:
-            in_both = True
-    return in_both
+    return key in d1 and key in d2
 
 
 def word_frequencies(s):
-    if not isinstance(s,str):
+    """
+    Returns a dictionary with the frequency of each word in the string s.
+    The keys of the dictionary are the words, and the values are the
+    number of times each word appears in the string.
+
+    A word is defined as a sequence of characters separated by spaces.
+    You can implement this function using the split method.
+
+    If s is not a string, raise a TypeError.
+    """
+    if not isinstance(s, str):
         raise TypeError("Must input a string")
-    s=s.split()
+    s = s.split()
     word_counts = {}
     for word in s:
         if word in word_counts:

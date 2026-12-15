@@ -4,31 +4,31 @@ templates = [
    { "text":"A :adjective ghost is behind you!",
      "author":"class"
     },
-   {"text":"Some :adjective :creature with a :weapon is eating :dessert",
+   {"text":"Some :adjective :creature with a :weapon is eating :dessert .",
     "author":"class"
     },
-    {"text" : "Look! There is a :adverb :adjective :verb a :noun in :place",
+    {"text" : "Look! There is a :adverb :adjective :verb a :noun in :place .",
      "author" : "class"
      },
-    {"text":"Run! There is a :adjective :creature :verb :adverb",
+    {"text":"Run! There is a :adjective :creature :verb :adverb .",
      "author":"oren"  
     },
-    {"text":"Avoid the :place there is a :creature inside",
+    {"text":"Avoid the :place there is a :creature inside.",
       "author":"oren" 
     },
-    {"text":"You need to :verb or :creature will :verb you",
+    {"text":"You need to :verb or :creature will :verb you.",
      "author":"oren"    
     },
-    {"text":"A :creature eats its :food at :place",
+    {"text":"A :creature eats its :food at :place .",
      "author":"oren"     
     },
-    {"text":"Don't :verb the :creature it will :verb you :adverb",
+    {"text":"Don't :verb the :creature it will :verb you :adverb .",
      "author":"oren"    
     },
-    {"text":"If :creature comes in here, :verb it with a :weapon",
+    {"text":"If :creature comes in here, :verb it with a :weapon .",
      "author":"oren"  
     },
-    {"text":"Run towards :place there is a :weapon there",
+    {"text":"Run towards :place there is a :weapon there.",
      "author":"oren"    
     } 
     
@@ -68,13 +68,3 @@ while playing:
     else:
       print("Thanks for playing!")
       break
-  
-    
-          
-
-
-
-
-
-
-
